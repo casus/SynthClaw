@@ -1,0 +1,60 @@
+{
+  "source_scene": "ABC-iRobotics/OE_Logo_BAT/scenes/oe_logo_demo.blend",
+  "blender_version": "5.0.1",
+  "default_engine": "BLENDER_EEVEE",
+  "geometry_nodes_modifier": {
+    "object": "Plane",
+    "modifier": "GeometryNodes",
+    "seed_socket": "Socket_1"
+  },
+  "mask_aov": {
+    "name": "OE_Mask",
+    "compositor_subfolder": "masks",
+    "foreground_material": "Material.002",
+    "background_material": "Material.001"
+  },
+  "parameters": {
+    "Table_Brightness": {
+      "default": 0.0,
+      "min": -0.35,
+      "max": 0.35,
+      "description": "Brightness offset applied to the tabletop surface texture (Material.001)."
+    },
+    "Table_Contrast": {
+      "default": 0.0,
+      "min": -0.4,
+      "max": 0.6,
+      "description": "Contrast adjustment applied to the tabletop surface texture (Material.001)."
+    },
+    "Table_Roughness": {
+      "default": 0.5,
+      "min": 0.1,
+      "max": 0.95,
+      "description": "Specular roughness of the tabletop Principled BSDF (Material.001)."
+    },
+    "Table_Grain_Strength": {
+      "default": 0.0,
+      "min": 0.0,
+      "max": 0.3,
+      "description": "Fine micro-surface grain bump strength on the tabletop (Material.001)."
+    },
+    "Logo_Roughness": {
+      "default": 0.545,
+      "min": 0.15,
+      "max": 0.85,
+      "description": "Surface roughness of the 3D-printed OE logo Principled BSDF (Material.002)."
+    },
+    "Logo_Bump_Strength": {
+      "default": 0.0,
+      "min": 0.0,
+      "max": 0.25,
+      "description": "Micro-surface bump irregularity strength on the OE logo (Material.002)."
+    },
+    "Logo_Color_Mix": {
+      "default": 0.042,
+      "min": 0.0,
+      "max": 0.4,
+      "description": "Blend factor mixing procedural color-variation noise into the OE logo shader (Material.002)."
+    }
+  }
+}

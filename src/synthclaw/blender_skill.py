@@ -320,30 +320,58 @@ def render_procedural_dataset(
     output_dir: str,
     num_images: int = 2,
     randomizations: list = None,
+    parameters: dict = None,
+    seed: int = None,
+    resolution: tuple = None,
     engine: str = "CYCLES",
     samples: int = 128,
     timeout: int = None
 ):
     """
     OpenClaw Skill: Generates a procedural dataset from any .blend file by executing
-    frame-by-frame sweeps with dynamic randomization rules.
+    frame-by-frame sweeps with optional fixed Value Node overrides, deterministic seeding,
+    and dynamic randomization rules.
     
     :param blend_file: Absolute path to the .blend file.
     :param output_dir: Absolute path to save the dataset.
     :param num_images: Number of images to render (default: 2).
     :param randomizations: List of randomization rules.
+    :param parameters: Optional dict of fixed Value Node names and float values applied before rendering.
+    :param seed: Optional integer random seed for reproducible randomization and Cycles sampling.
+    :param resolution: Optional (width, height) tuple/list overriding render resolution.
     :param engine: Render engine - "CYCLES" or "EEVEE".
     :param samples: Cycles samples per frame (default: 128).
     :param timeout: Custom timeout in seconds.
     :return: Dict with status and output path details.
     """
     engine = engine.upper()
-    if engine not in ["CYCLES", "EEVEE"]:
+    if engine not in ["CYCLES", "EEVEE", "BLENDER_EEVEE_NEXT"]:
         return {"status": "error", "message": f"Invalid engine '{engine}'. Use 'CYCLES' or 'EEVEE'"}
         
     # Validate blend file exists
     if not os.path.exists(blend_file):
         return {"status": "error", "message": f"Blend file not found: {blend_file}"}
+
+    # Validate optional fixed parameters are numeric
+    if parameters is not None:
+        if not isinstance(parameters, dict):
+            return {"status": "error", "message": f"parameters must be a dict, got {type(parameters).__name__}"}
+        for k, v in parameters.items():
+            if isinstance(v, bool) or not isinstance(v, (int, float)):
+                return {"status": "error", "message": f"Parameter '{k}' must be a number, got {type(v).__name__}"}
+
+    # Validate optional seed
+    if seed is not None and (isinstance(seed, bool) or not isinstance(seed, int)):
+        return {"status": "error", "message": f"seed must be an integer, got {type(seed).__name__}"}
+
+    # Validate optional resolution
+    if resolution is not None:
+        if (
+            not isinstance(resolution, (list, tuple))
+            or len(resolution) != 2
+            or any(isinstance(x, bool) or not isinstance(x, int) or x <= 0 for x in resolution)
+        ):
+            return {"status": "error", "message": f"resolution must be a (width, height) pair of positive integers, got {resolution}"}
 
     # Set default timeout based on engine and count
     if timeout is None:
@@ -361,7 +389,10 @@ def render_procedural_dataset(
     config_data = {
         "output_dir": output_dir,
         "num_images": num_images,
-        "randomizations": randomizations or []
+        "randomizations": randomizations or [],
+        "parameters": parameters or {},
+        "seed": seed,
+        "resolution": list(resolution) if resolution is not None else None,
     }
     
     import tempfile

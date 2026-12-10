@@ -1,0 +1,30 @@
+scene:
+  blend_file: assets/oe_logo_demo.blend
+  mask_subfolder: masks
+  preserved_elements:
+    - Plane
+    - Camera
+    - OE_logo_3D
+    - Light
+    - Area
+
+# Controlled per-frame scene randomizations (kept identical across all candidates via fixed seed)
+randomizations:
+  - type: modifier_input
+    target: Plane
+    sub_target: GeometryNodes
+    property: Socket_1
+    distribution: int_range
+    range: [1, 100000]
+  - type: camera_location
+    property: z
+    distribution: uniform
+    range: [0.25, 0.50]
+  - type: camera_rotation
+    property: x
+    distribution: uniform
+    range: [-14.0, 14.0]
+  - type: camera_rotation
+    property: y
+    distribution: uniform
+    range: [-4.5, 4.5]

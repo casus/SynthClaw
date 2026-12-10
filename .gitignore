@@ -21,6 +21,13 @@ assets/*
 output/*
 !output/.gitkeep  
 
+# Experiments (keep configs, metadata, and quantitative results; ignore large raw data & run artifacts)
+experiments/benchmarks/oe_benchmark/data/raw/
+experiments/benchmarks/oe_benchmark/data/calibration/
+experiments/benchmarks/oe_benchmark/data/validation/
+experiments/benchmarks/oe_benchmark/runs/
+experiments/benchmarks/oe_benchmark/assets/oe_logo_demo_original.blend
+
 # macOS
 .DS_Store
 .AppleDouble

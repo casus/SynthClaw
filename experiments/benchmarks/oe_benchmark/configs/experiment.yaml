@@ -1,0 +1,52 @@
+experiment:
+  name: oe_agentic_optimization
+  seed: 42
+  repetitions: 10
+
+paths:
+  blend_file: assets/oe_logo_demo.blend
+  scene_config: configs/oe_scene.yaml
+  parameter_bounds: configs/parameter_bounds.yaml
+  agent_prompt: configs/agent_prompt.md
+  data_dir: data
+  runs_dir: runs
+  results_dir: results
+
+rendering:
+  engine: EEVEE
+  samples: 16
+  width: 640
+  height: 360
+  probe_images: 4
+  probe_seed: 1001
+  final_images: 128
+  final_seed: 2001
+  timeout_per_image: 60
+
+optimization:
+  max_candidates: 6
+  objective: naturalness_difference
+  secondary_metrics:
+    - entropy_difference
+  validity_checks:
+    min_mask_coverage: 0.005
+    max_mask_coverage: 0.50
+    min_std: 5.0
+    brightness_margin: 80.0
+
+agent:
+  enabled: false
+  provider: none
+  model: none
+  max_tool_calls: 16
+  temperature: 0.0
+
+evaluation:
+  test_images: 10
+  training_epochs: 30
+  training_seeds:
+    - 11
+    - 22
+    - 33
+    - 44
+    - 55

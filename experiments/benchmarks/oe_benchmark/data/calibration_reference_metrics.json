@@ -1,0 +1,15 @@
+{
+  "num_images": 43,
+  "eval_size": [
+    640,
+    360
+  ],
+  "naturalness_mean": 2.5765065524111455,
+  "naturalness_std": 0.018114734791989176,
+  "entropy": 4.3362767163325335,
+  "brightness_mean": 185.32741954714754,
+  "brightness_min": 181.8135986328125,
+  "brightness_max": 188.8625030517578,
+  "contrast_std_mean": 32.740048519400666,
+  "contrast_std_min": 31.12310218811035
+}

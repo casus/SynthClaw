@@ -1,0 +1,272 @@
+{
+  "split": "calibration",
+  "seed": 42,
+  "total_available_pairs": 43,
+  "selected_count": 43,
+  "mask_coverage_stats": {
+    "min": 0.06035783179012345,
+    "max": 0.06552565586419754,
+    "mean": 0.06266413427720356,
+    "std": 0.001382629716196087
+  },
+  "items": [
+    {
+      "id": "p0_0000",
+      "image": "calibration/images/p0_0000.png",
+      "mask": "calibration/masks/p0_0000.png",
+      "mask_coverage": 0.064682
+    },
+    {
+      "id": "p0_0001",
+      "image": "calibration/images/p0_0001.png",
+      "mask": "calibration/masks/p0_0001.png",
+      "mask_coverage": 0.063981
+    },
+    {
+      "id": "p0_0002",
+      "image": "calibration/images/p0_0002.png",
+      "mask": "calibration/masks/p0_0002.png",
+      "mask_coverage": 0.064603
+    },
+    {
+      "id": "p0_0003",
+      "image": "calibration/images/p0_0003.png",
+      "mask": "calibration/masks/p0_0003.png",
+      "mask_coverage": 0.063629
+    },
+    {
+      "id": "p0_0004",
+      "image": "calibration/images/p0_0004.png",
+      "mask": "calibration/masks/p0_0004.png",
+      "mask_coverage": 0.063356
+    },
+    {
+      "id": "p0_0005",
+      "image": "calibration/images/p0_0005.png",
+      "mask": "calibration/masks/p0_0005.png",
+      "mask_coverage": 0.063652
+    },
+    {
+      "id": "p0_0006",
+      "image": "calibration/images/p0_0006.png",
+      "mask": "calibration/masks/p0_0006.png",
+      "mask_coverage": 0.062441
+    },
+    {
+      "id": "p0_0007",
+      "image": "calibration/images/p0_0007.png",
+      "mask": "calibration/masks/p0_0007.png",
+      "mask_coverage": 0.061856
+    },
+    {
+      "id": "p0_0008",
+      "image": "calibration/images/p0_0008.png",
+      "mask": "calibration/masks/p0_0008.png",
+      "mask_coverage": 0.062861
+    },
+    {
+      "id": "p0_0009",
+      "image": "calibration/images/p0_0009.png",
+      "mask": "calibration/masks/p0_0009.png",
+      "mask_coverage": 0.061999
+    },
+    {
+      "id": "p0_0010",
+      "image": "calibration/images/p0_0010.png",
+      "mask": "calibration/masks/p0_0010.png",
+      "mask_coverage": 0.062642
+    },
+    {
+      "id": "p0_0011",
+      "image": "calibration/images/p0_0011.png",
+      "mask": "calibration/masks/p0_0011.png",
+      "mask_coverage": 0.061464
+    },
+    {
+      "id": "p0_0012",
+      "image": "calibration/images/p0_0012.png",
+      "mask": "calibration/masks/p0_0012.png",
+      "mask_coverage": 0.060875
+    },
+    {
+      "id": "p0_0013",
+      "image": "calibration/images/p0_0013.png",
+      "mask": "calibration/masks/p0_0013.png",
+      "mask_coverage": 0.061354
+    },
+    {
+      "id": "p0_0014",
+      "image": "calibration/images/p0_0014.png",
+      "mask": "calibration/masks/p0_0014.png",
+      "mask_coverage": 0.060781
+    },
+    {
+      "id": "p0_0015",
+      "image": "calibration/images/p0_0015.png",
+      "mask": "calibration/masks/p0_0015.png",
+      "mask_coverage": 0.060593
+    },
+    {
+      "id": "p0_0016",
+      "image": "calibration/images/p0_0016.png",
+      "mask": "calibration/masks/p0_0016.png",
+      "mask_coverage": 0.063765
+    },
+    {
+      "id": "p0_0017",
+      "image": "calibration/images/p0_0017.png",
+      "mask": "calibration/masks/p0_0017.png",
+      "mask_coverage": 0.063163
+    },
+    {
+      "id": "p0_0018",
+      "image": "calibration/images/p0_0018.png",
+      "mask": "calibration/masks/p0_0018.png",
+      "mask_coverage": 0.064074
+    },
+    {
+      "id": "p0_0019",
+      "image": "calibration/images/p0_0019.png",
+      "mask": "calibration/masks/p0_0019.png",
+      "mask_coverage": 0.063462
+    },
+    {
+      "id": "p0_0020",
+      "image": "calibration/images/p0_0020.png",
+      "mask": "calibration/masks/p0_0020.png",
+      "mask_coverage": 0.063241
+    },
+    {
+      "id": "p0_0021",
+      "image": "calibration/images/p0_0021.png",
+      "mask": "calibration/masks/p0_0021.png",
+      "mask_coverage": 0.061791
+    },
+    {
+      "id": "p0_0022",
+      "image": "calibration/images/p0_0022.png",
+      "mask": "calibration/masks/p0_0022.png",
+      "mask_coverage": 0.061698
+    },
+    {
+      "id": "p0_0023",
+      "image": "calibration/images/p0_0023.png",
+      "mask": "calibration/masks/p0_0023.png",
+      "mask_coverage": 0.061494
+    },
+    {
+      "id": "p0_0024",
+      "image": "calibration/images/p0_0024.png",
+      "mask": "calibration/masks/p0_0024.png",
+      "mask_coverage": 0.062218
+    },
+    {
+      "id": "p0_0025",
+      "image": "calibration/images/p0_0025.png",
+      "mask": "calibration/masks/p0_0025.png",
+      "mask_coverage": 0.061264
+    },
+    {
+      "id": "p0_0026",
+      "image": "calibration/images/p0_0026.png",
+      "mask": "calibration/masks/p0_0026.png",
+      "mask_coverage": 0.060631
+    },
+    {
+      "id": "p0_0027",
+      "image": "calibration/images/p0_0027.png",
+      "mask": "calibration/masks/p0_0027.png",
+      "mask_coverage": 0.060676
+    },
+    {
+      "id": "p0_0028",
+      "image": "calibration/images/p0_0028.png",
+      "mask": "calibration/masks/p0_0028.png",
+      "mask_coverage": 0.060358
+    },
+    {
+      "id": "p0_0029",
+      "image": "calibration/images/p0_0029.png",
+      "mask": "calibration/masks/p0_0029.png",
+      "mask_coverage": 0.065526
+    },
+    {
+      "id": "p0_0030",
+      "image": "calibration/images/p0_0030.png",
+      "mask": "calibration/masks/p0_0030.png",
+      "mask_coverage": 0.06503
+    },
+    {
+      "id": "p0_0031",
+      "image": "calibration/images/p0_0031.png",
+      "mask": "calibration/masks/p0_0031.png",
+      "mask_coverage": 0.06447
+    },
+    {
+      "id": "p0_0032",
+      "image": "calibration/images/p0_0032.png",
+      "mask": "calibration/masks/p0_0032.png",
+      "mask_coverage": 0.064466
+    },
+    {
+      "id": "p0_0033",
+      "image": "calibration/images/p0_0033.png",
+      "mask": "calibration/masks/p0_0033.png",
+      "mask_coverage": 0.064261
+    },
+    {
+      "id": "p0_0034",
+      "image": "calibration/images/p0_0034.png",
+      "mask": "calibration/masks/p0_0034.png",
+      "mask_coverage": 0.06428
+    },
+    {
+      "id": "p0_0035",
+      "image": "calibration/images/p0_0035.png",
+      "mask": "calibration/masks/p0_0035.png",
+      "mask_coverage": 0.063453
+    },
+    {
+      "id": "p0_0036",
+      "image": "calibration/images/p0_0036.png",
+      "mask": "calibration/masks/p0_0036.png",
+      "mask_coverage": 0.062974
+    },
+    {
+      "id": "p0_0037",
+      "image": "calibration/images/p0_0037.png",
+      "mask": "calibration/masks/p0_0037.png",
+      "mask_coverage": 0.062638
+    },
+    {
+      "id": "p0_0038",
+      "image": "calibration/images/p0_0038.png",
+      "mask": "calibration/masks/p0_0038.png",
+      "mask_coverage": 0.062798
+    },
+    {
+      "id": "p0_0039",
+      "image": "calibration/images/p0_0039.png",
+      "mask": "calibration/masks/p0_0039.png",
+      "mask_coverage": 0.061967
+    },
+    {
+      "id": "p0_0040",
+      "image": "calibration/images/p0_0040.png",
+      "mask": "calibration/masks/p0_0040.png",
+      "mask_coverage": 0.061569
+    },
+    {
+      "id": "p0_0041",
+      "image": "calibration/images/p0_0041.png",
+      "mask": "calibration/masks/p0_0041.png",
+      "mask_coverage": 0.061296
+    },
+    {
+      "id": "p0_0042",
+      "image": "calibration/images/p0_0042.png",
+      "mask": "calibration/masks/p0_0042.png",
+      "mask_coverage": 0.061225
+    }
+  ]
+}
