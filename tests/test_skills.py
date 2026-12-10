@@ -304,6 +304,60 @@ def test_plaque_plate_rendering():
         assert os.path.exists(os.path.join(output_dir, "masks", "well_masks", f"{i}.png"))
         assert os.path.exists(os.path.join(output_dir, "masks", "plaque_masks", f"{i}.png"))
 
+def test_render_procedural_dataset_seed_and_parameters():
+    repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    test_blend = os.path.join(repo_root, "assets", "test.blend")
+    if not os.path.exists(test_blend):
+        print("ERROR: Could not find test.blend. Skipping deterministic dataset test.")
+        return
+
+    import numpy as np
+    from PIL import Image
+
+    out_a = os.path.join(repo_root, "output", "det_dataset_a")
+    out_b = os.path.join(repo_root, "output", "det_dataset_b")
+    for d in (out_a, out_b):
+        if os.path.exists(d):
+            shutil.rmtree(d)
+
+    randomizations = [
+        {
+            "type": "camera_location",
+            "property": "x",
+            "distribution": "uniform",
+            "range": [-0.5, 0.5]
+        }
+    ]
+
+    res_a = render_procedural_dataset(
+        blend_file=test_blend,
+        output_dir=out_a,
+        num_images=2,
+        randomizations=randomizations,
+        parameters={"AgentControl": 0.75},
+        seed=42,
+        resolution=(320, 180),
+        engine="EEVEE"
+    )
+    res_b = render_procedural_dataset(
+        blend_file=test_blend,
+        output_dir=out_b,
+        num_images=2,
+        randomizations=randomizations,
+        parameters={"AgentControl": 0.75},
+        seed=42,
+        resolution=(320, 180),
+        engine="EEVEE"
+    )
+    assert res_a["status"] == "success"
+    assert res_b["status"] == "success"
+
+    for i in range(2):
+        img_a = Image.open(os.path.join(out_a, f"{i}.png")).convert("RGB")
+        img_b = Image.open(os.path.join(out_b, f"{i}.png")).convert("RGB")
+        assert img_a.size == (320, 180)
+        assert np.array_equal(np.array(img_a), np.array(img_b))
+
 if __name__ == "__main__":
     test_blender_skill()
     test_render_procedural_scene()

@@ -9,34 +9,7 @@ if package_path and package_path not in sys.path:
 
 from synthclaw.blender.device import configure_render_engine
 from synthclaw.blender.compositor import ensure_composite_node
-
-def update_value_nodes(params):
-    """
-    Update Value Nodes in materials based on parameter dictionary.
-    """
-    updated_nodes = []
-    missing_nodes = []
-    
-    for mat in bpy.data.materials:
-        if not mat.use_nodes:
-            continue
-        
-        nodes = mat.node_tree.nodes
-        for key, val in params.items():
-            if key in nodes and nodes[key].type == 'VALUE':
-                try:
-                    nodes[key].outputs[0].default_value = val
-                    updated_nodes.append((key, val))
-                    print(f"[SynthClaw] Updated Node '{key}' to {val}")
-                except Exception as e:
-                    print(f"[SynthClaw] Error updating node '{key}': {e}")
-            elif key not in nodes:
-                missing_nodes.append(key)
-    
-    if missing_nodes:
-        print(f"[SynthClaw] Warning: Nodes not found: {', '.join(missing_nodes)}")
-    
-    return updated_nodes
+from synthclaw.blender.nodes import update_value_nodes
 
 
 def main():

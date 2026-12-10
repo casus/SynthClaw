@@ -1,6 +1,7 @@
 import bpy
 import json
 import os
+import random
 import sys
 
 # Dynamically add synthclaw package path to Blender's Python sys.path
@@ -12,6 +13,7 @@ from synthclaw.blender.device import configure_render_engine
 from synthclaw.blender.randomizer import apply_scene_randomizations
 from synthclaw.blender.compositor import configure_compositor_outputs
 from synthclaw.blender.cleanup import clean_up_tifs
+from synthclaw.blender.nodes import update_value_nodes
 
 def main():
     try:
@@ -30,14 +32,34 @@ def main():
     output_dir = config.get("output_dir", "./output")
     num_images = config.get("num_images", 2)
     randomizations = config.get("randomizations", [])
+    parameters = config.get("parameters") or {}
+    seed = config.get("seed")
+    resolution = config.get("resolution")
 
     os.makedirs(output_dir, exist_ok=True)
     configure_render_engine()
     scene = bpy.context.scene
 
+    if seed is not None:
+        random.seed(int(seed))
+        print(f"[SynthClaw] Seeded Python RNG with seed={int(seed)}")
+
+    if resolution and len(resolution) == 2:
+        scene.render.resolution_x = int(resolution[0])
+        scene.render.resolution_y = int(resolution[1])
+        scene.render.resolution_percentage = 100
+        print(f"[SynthClaw] Set render resolution to {scene.render.resolution_x}x{scene.render.resolution_y}")
+
+    if parameters:
+        update_value_nodes(parameters)
+
     for i in range(num_images):
         print(f"\n--- [SynthClaw] Rendering Frame {i + 1}/{num_images} ---")
         scene.frame_set(i)
+
+        if seed is not None and scene.render.engine == 'CYCLES':
+            scene.cycles.use_animated_seed = False
+            scene.cycles.seed = int(seed) + i
         
         # Apply randomizations with sync tracking
         sync_values = {}

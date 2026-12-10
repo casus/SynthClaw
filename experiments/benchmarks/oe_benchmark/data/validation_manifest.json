@@ -1,0 +1,74 @@
+{
+  "split": "validation",
+  "seed": 42,
+  "total_available_pairs": 10,
+  "selected_count": 10,
+  "mask_coverage_stats": {
+    "min": 0.0611009837962963,
+    "max": 0.06490885416666667,
+    "mean": 0.06295461998456789,
+    "std": 0.0011320301761071799
+  },
+  "items": [
+    {
+      "id": "p0_0043",
+      "image": "validation/images/p0_0043.png",
+      "mask": "validation/masks/p0_0043.png",
+      "mask_coverage": 0.063385
+    },
+    {
+      "id": "p0_0044",
+      "image": "validation/images/p0_0044.png",
+      "mask": "validation/masks/p0_0044.png",
+      "mask_coverage": 0.061687
+    },
+    {
+      "id": "p0_0045",
+      "image": "validation/images/p0_0045.png",
+      "mask": "validation/masks/p0_0045.png",
+      "mask_coverage": 0.064621
+    },
+    {
+      "id": "p0_0046",
+      "image": "validation/images/p0_0046.png",
+      "mask": "validation/masks/p0_0046.png",
+      "mask_coverage": 0.063198
+    },
+    {
+      "id": "p0_0047",
+      "image": "validation/images/p0_0047.png",
+      "mask": "validation/masks/p0_0047.png",
+      "mask_coverage": 0.06236
+    },
+    {
+      "id": "p0_0048",
+      "image": "validation/images/p0_0048.png",
+      "mask": "validation/masks/p0_0048.png",
+      "mask_coverage": 0.062281
+    },
+    {
+      "id": "p0_0049",
+      "image": "validation/images/p0_0049.png",
+      "mask": "validation/masks/p0_0049.png",
+      "mask_coverage": 0.064909
+    },
+    {
+      "id": "p0_0050",
+      "image": "validation/images/p0_0050.png",
+      "mask": "validation/masks/p0_0050.png",
+      "mask_coverage": 0.063246
+    },
+    {
+      "id": "p0_0051",
+      "image": "validation/images/p0_0051.png",
+      "mask": "validation/masks/p0_0051.png",
+      "mask_coverage": 0.062758
+    },
+    {
+      "id": "p0_0052",
+      "image": "validation/images/p0_0052.png",
+      "mask": "validation/masks/p0_0052.png",
+      "mask_coverage": 0.061101
+    }
+  ]
+}

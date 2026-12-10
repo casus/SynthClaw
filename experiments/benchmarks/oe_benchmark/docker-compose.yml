@@ -1,0 +1,24 @@
+services:
+  oe-worker:
+    build:
+      context: ../../..
+      dockerfile: experiments/benchmarks/oe_benchmark/Dockerfile
+    image: synthclaw-oe-worker:latest
+    network_mode: none
+    read_only: true
+    user: "1000:1000"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 8g
+    cpus: 4.0
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=1g
+    volumes:
+      - ./assets:/workspace/experiments/benchmarks/oe_benchmark/assets:ro
+      - ./data:/workspace/experiments/benchmarks/oe_benchmark/data:ro
+      - ./runs:/workspace/experiments/benchmarks/oe_benchmark/runs:rw
+      - ./results:/workspace/experiments/benchmarks/oe_benchmark/results:rw
+    command: ["--config", "configs/experiment.yaml", "--agent", "random"]

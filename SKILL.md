@@ -2,7 +2,7 @@
 name: synthclaw
 license: MIT
 metadata:
-  version: 0.2.6
+  version: 0.2.7
 description: Render Blender files with agent-controlled procedural parameters for synthetic data generation. A key capability of this skill is returning dynamic quality metrics (Naturalness and LPIPS) upon generation and measuring dataset-wide diversity (Shannon entropy), allowing agents to be guided by the metric results to iteratively optimize parameter ranges and improve synthetic data usefulness. Supports CYCLES (production) and EEVEE (fast testing) render engines.
 ---
 
@@ -126,6 +126,9 @@ Generates a procedural dataset from any `.blend` file by applying dynamic random
 - `num_images` (integer, optional): Number of images to render (default: 2)
 - `randomizations` (array of objects, optional): List of randomization rules.
   * Supported distributions: `"uniform"`, `"int_range"`, `"boolean"`, `"choice"`, and `"sequence"` (cycles through the provided list of range/choices frame-by-frame).
+- `parameters` (object, optional): Key-value pairs of fixed Value Node names and float values applied once before the frame loop.
+- `seed` (integer, optional): Explicit random seed for reproducible randomization and Cycles sampling.
+- `resolution` (array of 2 integers, optional): `[width, height]` override for output render resolution.
 - `engine` (string, optional): `"CYCLES"` (default) or `"EEVEE"`
 - `samples` (integer, optional): Cycles samples per frame (default: 128)
 
