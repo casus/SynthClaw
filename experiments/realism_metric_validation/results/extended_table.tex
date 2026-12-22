@@ -1,0 +1,22 @@
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llccccccc}
+\hline
+Dataset & Perceived Realism & MSE$\downarrow$ & NRMSE$\downarrow$ & SSIM$\uparrow$ & PSNR$\uparrow$ & LPIPS$\downarrow$ & $dN_f\downarrow$ & FID$\downarrow$ \\ \hline
+\multirow{3}{*}{Custom (3 levels)} & High & 0.0102 & 0.1434 & 0.7808 & 19.90 dB & \textbf{0.339} & \textbf{0.046} & \textbf{122.80} \\
+ & Medium & \textbf{0.0101} & \textbf{0.1426} & \textbf{0.7973} & \textbf{19.95 dB} & 0.343 & 0.266 & 148.53 \\
+ & Low & 0.0295 & 0.2435 & 0.7728 & 15.30 dB & 0.431 & 0.386 & 166.65 \\
+\multicolumn{2}{l}{Custom Spearman $\rho$ ($\uparrow$)} & +0.50 & +0.50 & +0.50 & +0.50 & \textbf{+1.00} & \textbf{+1.00} & \textbf{+1.00} \\
+\hline
+\multirow{5}{*}{OE Benchmark (5 levels)} & Very High (L5) & \textbf{0.0388} & \textbf{0.2647} & 0.7733 & \textbf{14.20 dB} & 0.610 & \textbf{0.021} & \textbf{182.43} \\
+ & High (L4) & 0.0403 & 0.2699 & 0.7755 & 14.03 dB & \textbf{0.609} & 0.270 & 184.95 \\
+ & Medium (L3) & 0.0421 & 0.2757 & \textbf{0.7761} & 13.85 dB & 0.611 & 0.604 & 187.86 \\
+ & Low (L2) & 0.0443 & 0.2828 & 0.7744 & 13.63 dB & 0.616 & 0.746 & 191.38 \\
+ & Very Low (L1) & 0.0474 & 0.2927 & 0.7728 & 13.32 dB & 0.620 & 0.770 & 194.03 \\
+\multicolumn{2}{l}{OE Spearman $\rho$ ($\uparrow$)} & \textbf{+1.00} & \textbf{+1.00} & +0.30 & \textbf{+1.00} & +0.90 & \textbf{+1.00} & \textbf{+1.00} \\
+\hline
+\end{tabular}
+\caption{Measured and perceived realism across both our custom dataset (3 levels) and the granular 5-level OE Benchmark realism ladder (L5: agent-calibrated to L1: smooth/glossy CGI; $n=32$ renders/level vs. $43$ in-domain real OE photographs; FID computed via $3\times 2$ patches with $15\%$ overlap). Here, MSE is mean square error, NRMSE is normalised root mean square error, SSIM is the structural similarity index measure, PSNR is peak signal-to-noise ratio, LPIPS is learned perceptual image patch similarity, $dN_f$ is the absolute difference between synthetic and real Naturalness, and FID is the Fr\'echet inception distance. Spearman $\rho$ is signed so $+1.00$ indicates perfect monotonic agreement with increasing realism. \textbf{Closest to real} per dataset and \textbf{perfect monotonic correlation}.}
+\label{tab:metrics-realism}
+\end{table}

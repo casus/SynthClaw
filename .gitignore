@@ -27,6 +27,7 @@ experiments/benchmarks/oe_benchmark/data/calibration/
 experiments/benchmarks/oe_benchmark/data/validation/
 experiments/benchmarks/oe_benchmark/runs/
 experiments/benchmarks/oe_benchmark/assets/oe_logo_demo_original.blend
+experiments/realism_metric_validation/renders/
 
 # macOS
 .DS_Store

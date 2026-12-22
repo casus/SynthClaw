@@ -1,0 +1,150 @@
+{
+  "real_count": 43,
+  "synth_count_per_level": 32,
+  "resolution": [
+    640,
+    360
+  ],
+  "seed": 3001,
+  "nf_real": 2.5765065524111455,
+  "levels": [
+    {
+      "name": "Very High (L5)",
+      "short": "L5\n(Very High)",
+      "rank": 5,
+      "description": "Agent-calibrated tabletop & logo appearance (median LLM config)",
+      "parameters": {
+        "Table_Brightness": 0.08,
+        "Table_Contrast": 0.15,
+        "Table_Roughness": 0.4,
+        "Table_Grain_Strength": 0.08,
+        "Logo_Roughness": 0.42,
+        "Logo_Bump_Strength": 0.08,
+        "Logo_Color_Mix": 0.15
+      },
+      "mse": 0.03878295496183166,
+      "nrmse": 0.2646772089759283,
+      "ssim": 0.7732709310948849,
+      "psnr": 14.20360511922104,
+      "lpips": 0.610094740986824,
+      "nf_real": 2.5765065524111455,
+      "nf_synth": 2.555363529392169,
+      "dnf": 0.021143023018976415,
+      "fid": 182.4339034093706
+    },
+    {
+      "name": "High (L4)",
+      "short": "L4\n(High)",
+      "rank": 4,
+      "description": "67% interpolation from default toward agent-calibrated appearance",
+      "parameters": {
+        "Table_Brightness": 0.053,
+        "Table_Contrast": 0.1,
+        "Table_Roughness": 0.43,
+        "Table_Grain_Strength": 0.053,
+        "Logo_Roughness": 0.46,
+        "Logo_Bump_Strength": 0.053,
+        "Logo_Color_Mix": 0.114
+      },
+      "mse": 0.04033180938511365,
+      "nrmse": 0.2699023379639718,
+      "ssim": 0.7755290754139423,
+      "psnr": 14.033991625409238,
+      "lpips": 0.6088920552283525,
+      "nf_real": 2.5765065524111455,
+      "nf_synth": 2.8465140546946985,
+      "dnf": 0.2700075022835531,
+      "fid": 184.95357283324753
+    },
+    {
+      "name": "Medium (L3)",
+      "short": "L3\n(Medium)",
+      "rank": 3,
+      "description": "33% interpolation from default toward agent-calibrated appearance",
+      "parameters": {
+        "Table_Brightness": 0.027,
+        "Table_Contrast": 0.05,
+        "Table_Roughness": 0.47,
+        "Table_Grain_Strength": 0.027,
+        "Logo_Roughness": 0.5,
+        "Logo_Bump_Strength": 0.027,
+        "Logo_Color_Mix": 0.078
+      },
+      "mse": 0.04207544390586861,
+      "nrmse": 0.2756712380979309,
+      "ssim": 0.7760826032608747,
+      "psnr": 13.850317577340878,
+      "lpips": 0.6108640246093273,
+      "nf_real": 2.5765065524111455,
+      "nf_synth": 3.181002593932293,
+      "dnf": 0.6044960415211476,
+      "fid": 187.8560330474848
+    },
+    {
+      "name": "Low (L2)",
+      "short": "L2\n(Low)",
+      "rank": 2,
+      "description": "Original uncalibrated oe_logo_demo.blend default parameters",
+      "parameters": {
+        "Table_Brightness": 0.0,
+        "Table_Contrast": 0.0,
+        "Table_Roughness": 0.5,
+        "Table_Grain_Strength": 0.0,
+        "Logo_Roughness": 0.545,
+        "Logo_Bump_Strength": 0.0,
+        "Logo_Color_Mix": 0.042
+      },
+      "mse": 0.044264287793124864,
+      "nrmse": 0.28275913476921855,
+      "ssim": 0.7743708733469248,
+      "psnr": 13.629409443097869,
+      "lpips": 0.6161186117678881,
+      "nf_real": 2.5765065524111455,
+      "nf_synth": 3.322281408086523,
+      "dnf": 0.7457748556753776,
+      "fid": 191.37744011146418
+    },
+    {
+      "name": "Very Low (L1)",
+      "short": "L1\n(Very Low)",
+      "rank": 1,
+      "description": "Smooth, glossy, untextured plastic CGI appearance",
+      "parameters": {
+        "Table_Brightness": -0.06,
+        "Table_Contrast": -0.15,
+        "Table_Roughness": 0.12,
+        "Table_Grain_Strength": 0.0,
+        "Logo_Roughness": 0.15,
+        "Logo_Bump_Strength": 0.0,
+        "Logo_Color_Mix": 0.0
+      },
+      "mse": 0.04741048766661095,
+      "nrmse": 0.29273847310962653,
+      "ssim": 0.7728327810764313,
+      "psnr": 13.324455337402508,
+      "lpips": 0.6195553857833147,
+      "nf_real": 2.5765065524111455,
+      "nf_synth": 3.3461630702120004,
+      "dnf": 0.769656517800855,
+      "fid": 194.03448104257325
+    }
+  ],
+  "signed_spearman_rho": {
+    "mse": 0.9999999999999999,
+    "nrmse": 0.9999999999999999,
+    "ssim": 0.3,
+    "psnr": 0.9999999999999999,
+    "lpips": 0.8999999999999998,
+    "dnf": 0.9999999999999999,
+    "fid": 0.9999999999999999
+  },
+  "custom_signed_spearman_rho": {
+    "mse": 0.5,
+    "nrmse": 0.5,
+    "ssim": 0.5,
+    "psnr": 0.5,
+    "lpips": 1.0,
+    "dnf": 1.0,
+    "fid": 1.0
+  }
+}
